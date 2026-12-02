@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>MaskTIF | Thermal Face Reconstruction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">M</span>
+            <span>Mask<span class="accent">TIF</span></span>
+        </a>
+        <span class="nav-label">AI RESEARCH PROJECT</span>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="eyebrow"><span class="dot"></span> THERMAL AI RECONSTRUCTION</div>
+            <h1>See beyond the <span>mask.</span></h1>
+            <p>Upload a thermal face image and let our U-Net deep learning model generate an estimated facial reconstruction.</p>
+        </section>
+
+        <section class="workspace">
+            <div class="upload-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="step">01 / INPUT</span>
+                        <h2>Upload thermal image</h2>
+                    </div>
+                    <span class="format">PNG · JPG · WEBP</span>
+                </div>
+
+                <label class="dropzone" id="dropzone" for="imageInput">
+                    <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+                    <div class="upload-icon">↑</div>
+                    <h3>Drop your image here</h3>
+                    <p>or <span>browse files</span> from your device</p>
+                    <small>Maximum file size: 15 MB</small>
+                </label>
+
+                <div class="preview hidden" id="previewBox">
+                    <img id="originalImage" alt="Uploaded thermal image">
+                    <div class="preview-footer">
+                        <span id="fileName">image.png</span>
+                        <button id="removeButton" class="text-button" type="button">Remove</button>
+                    </div>
+                </div>
+
+                <button id="reconstructButton" class="primary-button" disabled>
+                    <span>Reconstruct face</span><span>→</span>
+                </button>
+                <p class="status" id="status">Upload an image to get started.</p>
+            </div>
+
+            <div class="result-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="step">02 / OUTPUT</span>
+                        <h2>AI reconstruction</h2>
+                    </div>
+                    <span class="result-tag">U-NET MODEL</span>
+                </div>
+
+                <div class="result-area" id="resultArea">
+                    <div class="empty-state" id="emptyState">
+                        <div class="result-symbol">✳</div>
+                        <h3>Your result will appear here</h3>
+                        <p>Upload an image and start the reconstruction process.</p>
+                    </div>
+                    <img id="resultImage" class="hidden" alt="AI reconstructed thermal image">
+                </div>
+
+                <a id="downloadButton" class="download-button hidden" download="masktif_reconstruction.png">
+                    Download result ↓
+                </a>
+            </div>
+        </section>
+
+        <section class="notice">
+            <span>ⓘ</span>
+            <p><strong>Research note:</strong> This model currently uses an upper-face crop as input, based on its training data. Its output is an estimated image completion, not a verified recovery of a person's hidden facial features or identity.</p>
+        </section>
+
+        <footer>
+            <span>MaskTIF · Thermal Infrared Face Research</span>
+            <span>Powered by PyTorch + U-Net</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
